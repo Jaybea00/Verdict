@@ -1,0 +1,29 @@
+{
+  "name": "verdict-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the full Flagsmith Experimentation lifecycle, with human approval gates",
+  "type": "module",
+  "bin": {
+    "verdict-mcp": "build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "inspect": "npx @modelcontextprotocol/inspector node --env-file=../../.env build/index.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}
