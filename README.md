@@ -118,9 +118,13 @@ Then try:
 
 ### Self-hosted Flagsmith
 
-Verdict talks to the same Admin, SDK and Events APIs on a self-hosted instance. Point `FLAGSMITH_API_URL` at it; the SDK and events URLs follow automatically. Experimentation on self-hosted needs `EXPERIMENTATION_ENABLED=true` and a warehouse ("Flagsmith database" mode). `diagnose_experiment` shows the events URL SDKs must use.
+Verdict works against open-source, self-hosted Flagsmith with no code changes: point `FLAGSMITH_API_URL` at it and the SDK and events URLs follow automatically. **Verified end to end on 28 Nov 2026 with Flagsmith 2.295.2 in Docker**: every tool, from plan to ship, including simulated users through the local events API.
 
-_Status: developed and tested end to end on Flagsmith Cloud. A self-hosted run is in progress; this section will say what was verified._
+```bash
+docker compose -f selfhosted/docker-compose.yml up -d    # Flagsmith on http://localhost:8000, experimentation on
+```
+
+Setup steps and the full verified run: [`selfhosted/README.md`](selfhosted/README.md).
 
 ## Hackpack: the real experiment (Track 1)
 
@@ -159,7 +163,7 @@ With simulated users, we choose the conversion rates, so their "result" shows th
 
 - **Track 1, Test Something Real.** Hackpack runs a real A/B test in Flagsmith Production on two input flows, with a metric that fires early in a visit (`generate_clicked`) next to the outcome that matters (`output_used`). Simulated traffic is kept in a separate environment and labelled.
 - **Track 2, AI Agents and Feature Flags.** Verdict lets an agent set up experiments from a prompt and roll out the winner after human approval. The interesting part is where it stops: three server-enforced gates (create, start, ship), and a doctor that explains silent failures instead of leaving them silent.
-- **Track 3, Build on Open Source Flagsmith.** A developer tool that works against self-hosted Flagsmith through configurable API, SDK and events URLs, packaged as an MCP server anyone can plug into their agent.
+- **Track 3, Build on Open Source Flagsmith.** Verdict runs the full experiment lifecycle against self-hosted Flagsmith (verified with 2.295.2 in Docker), and the repo ships a one-command setup ([`selfhosted/`](selfhosted/)) so anyone can try agent-driven experiments on their own Flagsmith in about five minutes.
 
 ## Repo layout
 
@@ -172,6 +176,7 @@ packages/verdict/     the MCP server
   src/flagsmith.ts      typed Admin API client
   src/tools/            one file per tool
 apps/hackpack/        the Next.js demo app (Next 16, React 19, @flagsmith/flagsmith 12.6)
+selfhosted/           one-command self-hosted Flagsmith + the verified run
 docs/API_NOTES.md     every Flagsmith endpoint Verdict uses, with real response shapes
 docs/PLAN.md          design and schedule
 ```

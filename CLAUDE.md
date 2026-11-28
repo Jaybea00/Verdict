@@ -95,7 +95,8 @@ events and computes results within seconds — judge by `total_events_received` 
   Doctor demo for the video: send a wrongly-cased event (e.g. `Output_Used`) in a Dev experiment → near-miss FAIL.
   Note: received event names are permanent per environment, so do that demo on a fresh flag/event, not 788.
 
-All 9 tools built. Next: README, npm publish, self-hosted check (Track 3), Track 4 skill (CLI-based, later), video.
+All 9 tools built. README done. Self-hosted VERIFIED (selfhosted/, Flagsmith 2.295.2; `.env.selfhosted` gitignored).
+Next: npm publish, Track 4 skill (CLI-based), final reports in experiments/, video.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
 ## Commands

@@ -105,3 +105,14 @@ Experiment object fields: `id, feature, name, hypothesis, status (created|runnin
 - [x] Roll out winner → same `complete/` call with `rollout_decision: "variant"` + `rollout_variant`
 - [x] Results response shape → recorded above (from simulated run on experiment 755)
 - [x] Create feature body → confirmed above
+
+## Self-hosted (Flagsmith 2.295.2, Docker, Sat 28 Nov ~18:55 Lagos)
+
+- Official compose already sets `EXPERIMENTATION_ENABLED: 'true'`; same image serves dashboard + API on :8000.
+- Warehouse after enabling "Flagsmith database": `{"warehouse_type":"postgres","status":"connected","config":{"source":"flagsmith_database"}}`
+  — unlike Cloud's managed warehouse, the status really says `connected`.
+- SDK identity eval: `GET http://localhost:8000/api/v1/identities/?identifier=…&transient=true` works as on Cloud's Edge API.
+- Events: `POST http://localhost:8000/api/v1/events` → `202 {"accepted":250,"rejected":[]}`; results computed within seconds.
+- All Admin endpoints Verdict uses (features, mv-options, experiment-metrics, experiments, start, results, exposures,
+  warehouse events, complete) behave the same as Cloud. Ids start at 1 on a fresh instance.
+- Dashboard is on the API host (`http://localhost:8000/project/<id>/environment/<key>/experiments/<id>`).

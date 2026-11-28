@@ -264,7 +264,9 @@ export class FlagsmithClient {
     return this.delete(`environments/${this.environmentKey}/experiments/${id}/`);
   }
 
+  /** Dashboard link. Cloud: app.flagsmith.com. Self-hosted: the dashboard is served by the API's own host. */
   experimentUrl(id: number) {
-    return `https://app.flagsmith.com/project/${this.projectId}/environment/${this.environmentKey}/experiments/${id}`;
+    const app = this.config.apiUrl.includes("api.flagsmith.com") ? "https://app.flagsmith.com" : new URL(this.config.apiUrl).origin;
+    return `${app}/project/${this.projectId}/environment/${this.environmentKey}/experiments/${id}`;
   }
 }
