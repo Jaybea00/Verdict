@@ -241,8 +241,17 @@ export class FlagsmithClient {
     return this.post(`environments/${this.environmentKey}/experiments/${id}/results/refresh/`);
   }
 
+  listWarehouseEvents(connectionId: number) {
+    return this.get<{ events: string[]; is_truncated: boolean }>(`environments/${this.environmentKey}/warehouse-connections/${connectionId}/events/`);
+  }
+
   getExposures(id: number) {
-    return this.get<{ exposures: { as_of: string; payload: { excluded_identities?: number } } | null }>(
+    return this.get<{
+      exposures: {
+        as_of: string;
+        payload: { excluded_identities?: number; timeseries?: { points: Array<{ bucket: string; new_identities: Record<string, number> }> } };
+      } | null;
+    }>(
       `environments/${this.environmentKey}/experiments/${id}/exposures/`,
     );
   }

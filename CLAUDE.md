@@ -88,8 +88,14 @@ events and computes results within seconds — judge by `total_events_received` 
   1777 / `generate_clicked` 1778; reuses flag 306273 + variation 37511). REAL users only — never simulate here.
   Development 788 = simulated users. Keep them separate (user decided 28 Nov) and label each honestly.
 
-Next (Sat): `diagnose_experiment`,
-`end_and_ship` = `POST .../experiments/<id>/complete/` `{"rollout_decision":"variant","rollout_variant":<option id>}`.
+- `end_and_ship` (two-phase; `POST .../complete/` `{"rollout_decision","rollout_variant"}`; warns when shipping what
+  the data doesn't support; verifies what a new visitor gets). Tested: Dev smoke experiment 755 ENDED, `b` shipped.
+- `diagnose_experiment` (`src/doctor.ts` pure matching + chi-square SRM): warehouse, status, keys, flag conflicts,
+  metric event names vs warehouse-received names (case/near-miss), exposures per arm, SRM, excluded ids, results errors.
+  Doctor demo for the video: send a wrongly-cased event (e.g. `Output_Used`) in a Dev experiment → near-miss FAIL.
+  Note: received event names are permanent per environment, so do that demo on a fresh flag/event, not 788.
+
+All 9 tools built. Next: README, npm publish, self-hosted check (Track 3), Track 4 skill (CLI-based, later), video.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
 ## Commands
