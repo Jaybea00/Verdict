@@ -3,7 +3,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { issueApproval } from "../approval.js";
 import { planInputShape, planInput, normalizePlan, resolvePlan, approvalPayload, describeAction } from "../plan.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 export function registerPlan(server: McpServer) {
   server.registerTool(
@@ -15,10 +15,10 @@ export function registerPlan(server: McpServer) {
         "metric(s) with exact event names, hypothesis, rollout and split. Checks the plan against what already exists in Flagsmith and returns " +
         "the exact changes plus an approval token. Changes nothing. Show the preview to the user VERBATIM and wait for an explicit yes " +
         "before calling create_experiment with the returned plan and token.",
-      inputSchema: planInputShape,
+      inputSchema: { ...planInputShape, environment_key: environmentKeyArg },
     },
     async (args) => {
-      const c = clientOrError();
+      const c = await clientOrError(args.environment_key);
       if ("error" in c) return c.error;
 
       let plan;
@@ -70,7 +70,9 @@ export function registerPlan(server: McpServer) {
       lines.push("");
       lines.push(
         "Agent: show this plan to the user and ask them to approve it. Only after an explicit yes, call create_experiment with " +
-          "`approval_token` and `plan` set to the JSON below, unchanged. Any edit invalidates the token.",
+          "`approval_token` and `plan` set to the JSON below, unchanged" +
+          (args.environment_key ? `, and environment_key "${args.environment_key}"` : "") +
+          ". Any edit invalidates the token.",
       );
       lines.push("", "```json", JSON.stringify(plan, null, 2), "```");
       return text(lines.join("\n"));

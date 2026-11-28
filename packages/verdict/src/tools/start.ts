@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { issueApproval, consumeApproval } from "../approval.js";
 import { FlagsmithClient, featureIdOf, mvValue, warehouseHealth, type Experiment, type MvOption } from "../flagsmith.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 interface StartCheck {
   experiment: Experiment;
@@ -84,12 +84,13 @@ export function registerStart(server: McpServer) {
         "returns a preview of exactly what starts and its consequences (the flag is locked while running) plus a token. Show it to the user; " +
         "only after an explicit yes, call again with the same experiment_id and the approval_token.",
       inputSchema: {
+        environment_key: environmentKeyArg,
         experiment_id: z.number().int().positive().describe("Experiment id (from create_experiment)"),
         approval_token: z.string().optional().describe("Token from this tool's preview, after the user approved. Omit to get the preview."),
       },
     },
-    async ({ experiment_id, approval_token }) => {
-      const c = clientOrError();
+    async ({ experiment_id, approval_token, environment_key }) => {
+      const c = await clientOrError(environment_key);
       if ("error" in c) return c.error;
       const client = c.client;
 
@@ -128,7 +129,7 @@ export function registerStart(server: McpServer) {
           "### Approval",
           `approval_token: \`${a.token}\` (single use, expires ${a.expiresAt})`,
           "",
-          `Agent: show this to the user. Only after an explicit yes, call start_experiment with experiment_id ${e.id} and this approval_token.`,
+          `Agent: show this to the user. Only after an explicit yes, call start_experiment with experiment_id ${e.id}${environment_key ? `, environment_key "${environment_key}"` : ""} and this approval_token.`,
         );
         return text(lines.join("\n"));
       }

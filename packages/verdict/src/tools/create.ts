@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { consumeApproval } from "../approval.js";
 import { resolvePlan, approvalPayload, describeAction, type Plan } from "../plan.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 const planSchema = z.object({
   question: z.string(),
@@ -37,12 +37,13 @@ export function registerCreate(server: McpServer) {
         "from plan_experiment and the plan JSON exactly as returned. The server refuses missing, expired, reused or mismatched tokens. " +
         "Does not start the experiment.",
       inputSchema: {
+        environment_key: environmentKeyArg,
         approval_token: z.string().describe("Token returned by plan_experiment, after the user approved"),
         plan: planSchema.describe("The plan JSON returned by plan_experiment, unchanged"),
       },
     },
-    async ({ approval_token, plan }) => {
-      const c = clientOrError();
+    async ({ approval_token, plan, environment_key }) => {
+      const c = await clientOrError(environment_key);
       if ("error" in c) return c.error;
       const client = c.client;
       const p = plan as Plan;

@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { mvValue, type ExperimentMetricLink } from "../flagsmith.js";
 import { judgeMetric, renderReport, SRM_ALPHA, type MetricInfo, type ResultsEnvelope } from "../verdict.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 const REFRESH_EVERY_MS = 5 * 60 * 1000;
 const WAIT_MS = 30_000;
@@ -24,6 +24,7 @@ export function registerResults(server: McpServer) {
         "per arm, sample-ratio health, per-variant rate, lift, 95% interval and chance to win, and a one-sentence verdict (winning / losing / " +
         "inconclusive / collecting data) with the next step. Writes a Markdown report to experiments/<name>-<id>.md. Doesn't change flags.",
       inputSchema: {
+        environment_key: environmentKeyArg,
         experiment_id: z.number().int().positive(),
         refresh: z.boolean().default(true).describe("Ask Flagsmith to recompute if the last refresh is older than 5 minutes"),
         traffic: z
@@ -34,8 +35,8 @@ export function registerResults(server: McpServer) {
         report_dir: z.string().optional().describe("Directory for the report. Default: $VERDICT_REPORT_DIR or ./experiments"),
       },
     },
-    async ({ experiment_id, refresh, traffic, write_report, report_dir }) => {
-      const c = clientOrError();
+    async ({ experiment_id, refresh, traffic, write_report, report_dir, environment_key }) => {
+      const c = await clientOrError(environment_key);
       if ("error" in c) return c.error;
       const client = c.client;
       const notes: string[] = [];

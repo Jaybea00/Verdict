@@ -5,9 +5,8 @@
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { loadConfig } from "../config.js";
 import { featureIdOf, type ExperimentMetricLink } from "../flagsmith.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 const SIM_VERSION = "verdict-sim/0.1.0";
 const FLAG_EXPOSURE_EVENT = "$flag_exposure";
@@ -57,6 +56,7 @@ export function registerSimulate(server: McpServer) {
         "All events are tagged simulated (trait verdict_simulated, metadata simulated:true). Refuses production-looking environments unless " +
         "allow_production is true. Results must always be reported as SIMULATED.",
       inputSchema: {
+        environment_key: environmentKeyArg,
         experiment_id: z.number().int().positive(),
         users: z.number().int().min(1).max(2000).default(300).describe("Simulated identities to send (results need 50+ per arm)"),
         conversion_rates: z
@@ -70,11 +70,11 @@ export function registerSimulate(server: McpServer) {
         allow_production: z.boolean().default(false).describe("Only true if the user explicitly asked to send simulated users to production"),
       },
     },
-    async ({ experiment_id, users, conversion_rates, event_rates, allow_production }) => {
-      const c = clientOrError();
+    async ({ experiment_id, users, conversion_rates, event_rates, allow_production, environment_key }) => {
+      const c = await clientOrError(environment_key);
       if ("error" in c) return c.error;
       const client = c.client;
-      const { config } = loadConfig();
+      const config = c.config;
 
       let env, exp, metrics;
       try {

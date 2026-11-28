@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { loadConfig, isCloud } from "../config.js";
 import { FlagsmithClient, FlagsmithApiError, warehouseHealth } from "../flagsmith.js";
+import { environmentKeyArg } from "./common.js";
 
 type Check = { name: string; status: "pass" | "warn" | "fail"; detail: string };
 
@@ -25,10 +26,16 @@ export function registerStatus(server: McpServer) {
         "Checks that Verdict can reach Flagsmith: configuration, API key, project, features, and whether the environment's experiment warehouse is connected. Read-only.",
       inputSchema: {
         verbose: z.boolean().optional().describe("Include raw API responses"),
+        environment_key: environmentKeyArg,
       },
     },
-    async ({ verbose }) => {
+    async ({ verbose, environment_key }) => {
       const { config, missing } = loadConfig();
+      if (environment_key) {
+        config.environmentKey = environment_key;
+        const i = missing.indexOf("FLAGSMITH_ENVIRONMENT_KEY");
+        if (i >= 0) missing.splice(i, 1);
+      }
       const checks: Check[] = [];
       const raw: Record<string, unknown> = {};
 
@@ -45,6 +52,18 @@ export function registerStatus(server: McpServer) {
       });
 
       const client = new FlagsmithClient(config);
+
+      try {
+        const env = await client.getEnvironment();
+        const same = String(env.project) === String(config.projectId);
+        checks.push({
+          name: "Environment",
+          status: same ? "pass" : "fail",
+          detail: same ? `"${env.name}" (${env.api_key})` : `"${env.name}" belongs to project ${env.project}, not ${config.projectId}`,
+        });
+      } catch (e) {
+        checks.push({ name: "Environment", status: "fail", detail: explain(e) });
+      }
 
       try {
         const p = await client.getProject();

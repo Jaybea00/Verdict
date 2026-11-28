@@ -4,7 +4,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { mvValue, type ExperimentMetricLink } from "../flagsmith.js";
-import { clientOrError, explain, text } from "./common.js";
+import { clientOrError, environmentKeyArg, explain, text } from "./common.js";
 
 const SDK_VERSION = "^12.6.0";
 
@@ -167,6 +167,7 @@ export function registerInstrument(server: McpServer) {
         "init with events enabled, a stable anonymous identity, exposure recorded where the variant is displayed, conversion events, and flush " +
         "on page hide. Read-only. Apply it as a normal code change the user reviews.",
       inputSchema: {
+        environment_key: environmentKeyArg,
         experiment_id: z.number().int().positive(),
         stack: z.enum(["nextjs", "javascript"]).default("nextjs").describe("nextjs = Next.js App Router / React; javascript = plain browser JS"),
         component_path: z.string().default("app/components/experiment.tsx").describe("Where the variant UI lives (nextjs)"),
@@ -174,8 +175,8 @@ export function registerInstrument(server: McpServer) {
         cookie_name: z.string().default("fs_anon_id"),
       },
     },
-    async ({ experiment_id, stack, component_path, env_var, cookie_name }) => {
-      const c = clientOrError();
+    async ({ experiment_id, stack, component_path, env_var, cookie_name, environment_key }) => {
+      const c = await clientOrError(environment_key);
       if ("error" in c) return c.error;
       let exp, metrics;
       try {
