@@ -82,8 +82,13 @@ events and computes results within seconds — judge by `total_events_received` 
   `output_used` 823 / `generate_clicked` 824) is RUNNING in **Development** — created via Verdict's own tools.
   Production still has no experiment: create it there (flag reuse) when Hackpack is deployed.
 
-Next: deploy Hackpack to Vercel with the Production env key; Verdict needs a way to target Production
-(e.g. second config / env override) to create + start the Production experiment. Then (Sat) `diagnose_experiment`,
+- **Live:** Hackpack at https://verdict-pi-brown.vercel.app (Vercel, root dir `apps/hackpack`, Production env key,
+  Gemini on). Every tool takes optional `environment_key` (checked to belong to the project; tokens are env-bound).
+- **Production experiment 1730 "Hackpack input flow"** RUNNING since Sat 28 Nov 17:40 Lagos (metrics `output_used`
+  1777 / `generate_clicked` 1778; reuses flag 306273 + variation 37511). REAL users only — never simulate here.
+  Development 788 = simulated users. Keep them separate (user decided 28 Nov) and label each honestly.
+
+Next (Sat): `diagnose_experiment`,
 `end_and_ship` = `POST .../experiments/<id>/complete/` `{"rollout_decision":"variant","rollout_variant":<option id>}`.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
