@@ -229,6 +229,10 @@ export class FlagsmithClient {
     return this.post<Experiment>(`environments/${this.environmentKey}/experiments/${id}/start/`);
   }
 
+  completeExperiment(id: number, body: { rollout_decision: "control" | "variant" | "disable"; rollout_variant?: number }) {
+    return this.post<Experiment>(`environments/${this.environmentKey}/experiments/${id}/complete/`, body);
+  }
+
   getResults<T = unknown>(id: number) {
     return this.get<{ results: T | null }>(`environments/${this.environmentKey}/experiments/${id}/results/`);
   }

@@ -133,6 +133,8 @@ export interface ReportInput {
   verdicts: MetricVerdict[];
   excludedIdentities?: number | null;
   dashboardUrl: string;
+  /** e.g. "variant `b` rolled out to everyone" — only for completed experiments */
+  rolloutDecision?: string;
 }
 
 export function trafficBanner(t: ReportInput["traffic"]) {
@@ -152,7 +154,9 @@ export function renderReport(r: ReportInput): string {
   L.push(`# Verdict: ${r.experiment.name}`, "");
   L.push(trafficBanner(r.traffic), "");
   L.push(`**${primary ? primary.sentence : "No metric results yet."}**`, "");
-  if (primary) L.push(`**Next:** ${nextStep(primary, srmBad)}`, "");
+  if (r.experiment.status === "completed")
+    L.push(`**Ended.** These results are final${r.rolloutDecision ? `; decision: ${r.rolloutDecision}` : ""}.`, "");
+  else if (primary) L.push(`**Next:** ${nextStep(primary, srmBad)}`, "");
 
   L.push("## Setup", "");
   L.push(`- **Hypothesis:** ${r.experiment.hypothesis}`);

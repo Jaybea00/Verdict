@@ -10,6 +10,7 @@ import { registerStart } from "./tools/start.js";
 import { registerSimulate } from "./tools/simulate.js";
 import { registerResults } from "./tools/results.js";
 import { registerInstrument } from "./tools/instrument.js";
+import { registerShip } from "./tools/ship.js";
 
 const server = new McpServer({ name: "verdict", version: "0.1.0" });
 
@@ -20,6 +21,7 @@ registerStart(server);
 registerSimulate(server);
 registerResults(server);
 registerInstrument(server);
+registerShip(server);
 
 await server.connect(new StdioServerTransport());
 console.error("Verdict MCP server running on stdio");

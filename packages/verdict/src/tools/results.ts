@@ -138,6 +138,14 @@ export function registerResults(server: McpServer) {
         verdicts,
         excludedIdentities: excluded,
         dashboardUrl: client.experimentUrl(exp.id),
+        rolloutDecision:
+          exp.status !== "completed" || !exp.rollout_decision
+            ? undefined
+            : exp.rollout_decision === "variant"
+              ? `variant \`${feature?.multivariate_options?.find((o) => o.id === exp.rollout_variant)?.key ?? exp.rollout_variant}\` rolled out to everyone`
+              : exp.rollout_decision === "control"
+                ? "kept control for everyone"
+                : "flag disabled",
       });
 
       let saved = "";
