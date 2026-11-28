@@ -1,5 +1,35 @@
 # Demo run: flagsmith-experiment
 
+## Measured agent run (the one in the demo video)
+
+An agent ran the skill itself: **Claude Code (desktop) with Claude Opus 5.5, medium effort**, in a clean folder holding only
+this skill and Flagsmith CLI v2.0.0 (logged in with `flagsmith login`, no API key in files). It ran on Flagsmith Cloud,
+Development environment, on 28 Nov 2026. Prompt: test whether "Start free trial" beats "Sign up" on a pricing button
+(flag `pricing_cta`, variant key `free_trial`, event `pricing_cta_clicked`).
+
+What it did, stopping for the human three times: preflight → **create** (after "yes": flag, keyed variant, metric 1874,
+experiment 1825) → **start** (after "yes") → 200 simulated users → `results.sh`: **INCONCLUSIVE** (+44.8%, 89.8% chance
+to win) → the human asked for 400 more users → **WINNING: free_trial beats control** (25.3% vs 15.3%, +66.1%, 95% interval
++11% to +121%, 99.1% chance to win) → **ship** (after "yes": `complete` with the variant) → `flagsmith eval` confirms a
+new visitor gets `free_trial`. Traffic is simulated; the verdict proves the workflow, not real user behaviour.
+
+**Token count, measured from the Claude Code session transcript (first prompt to ship confirmation):**
+
+| | Tokens |
+| --- | ---: |
+| New tokens (uncached input + cache writes + output) | **41,176** |
+| of which output written by the agent | 7,331 |
+| Model calls | 23 |
+| Cache reads (context re-read each step) | 1,648,092 |
+| Claude Code's own context before the skill loaded | 65,265 |
+
+The skill's own share is small: `SKILL.md` is about 1,300 tokens, and every command's output is trimmed with `--jq` to a
+line or two (the scripted run below totals about 160 tokens of command output). Most of the 41k is the agent harness's
+per-step overhead. Turns after the ship (the human asked for a written report) are excluded.
+
+## Scripted run (every command, in order)
+
+
 Every command from `SKILL.md`, run in order against Flagsmith Cloud (Development environment) on **28 Nov 2026**
 with Flagsmith CLI **v2.0.0**, on a fresh flag `skill_demo_banner`. The approval stops (steps 1, 4, 6) were
 answered "yes" by the operator. Traffic is **simulated** (200 users, target rates control 15%, bold 40%), so the
