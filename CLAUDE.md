@@ -96,7 +96,10 @@ events and computes results within seconds — judge by `total_events_received` 
   Note: received event names are permanent per environment, so do that demo on a fresh flag/event, not 788.
 
 All 9 tools built. README done. Self-hosted VERIFIED (selfhosted/, Flagsmith 2.295.2; `.env.selfhosted` gitignored).
-Next: npm publish, Track 4 skill (CLI-based), final reports in experiments/, video.
+Track 4 skill DONE: skills/flagsmith-experiment (CLI v2 only; demo run on Dev flag skill_demo_banner exp 1756 shipped `bold`; ≈1,450 tokens; DEMO.md).
+  Dev leftovers from skill testing: exp 1754 (flag skill_cta_copy) still running — harmless.
+  Official Flagsmith skills repo URL not found (agent-skills/skills/flagsmith-skills all 404) — ask organisers.
+Next: npm publish, final reports in experiments/, video.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
 ## Commands

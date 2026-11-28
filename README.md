@@ -4,7 +4,7 @@
 
 Verdict is an MCP server. Plug it into Claude Code, Cursor or any MCP client, describe a test in one sentence, and the agent plans it, creates it in Flagsmith, writes the SDK code, starts it, reads the results in plain language, and rolls out the winner. Every step that changes Flagsmith stops for your "yes", and the **server** enforces it, not the prompt.
 
-> Built for the WeMakeDevs x Flagsmith **Toggle Wars** hackathon (26–29 Nov 2026). Entered in Track 1 (with Hackpack, below), Track 2 and Track 3.
+> Built for the WeMakeDevs x Flagsmith **Toggle Wars** hackathon (26–29 Nov 2026). Entered in Track 1 (with Hackpack, below), Track 2, Track 3 and Track 4 (with the CLI skill, below).
 
 - **Live demo app:** https://verdict-pi-brown.vercel.app (Hackpack, running a real A/B test in Flagsmith Production)
 - **Demo video:** _link added at submission_
@@ -163,6 +163,7 @@ With simulated users, we choose the conversion rates, so their "result" shows th
 
 - **Track 1, Test Something Real.** Hackpack runs a real A/B test in Flagsmith Production on two input flows, with a metric that fires early in a visit (`generate_clicked`) next to the outcome that matters (`output_used`). Simulated traffic is kept in a separate environment and labelled.
 - **Track 2, AI Agents and Feature Flags.** Verdict lets an agent set up experiments from a prompt and roll out the winner after human approval. The interesting part is where it stops: three server-enforced gates (create, start, ship), and a doctor that explains silent failures instead of leaving them silent.
+- **Track 4, Flagsmith Agent Skills.** [`skills/flagsmith-experiment`](skills/flagsmith-experiment/SKILL.md) is an Agent Skill that takes an agent through "prove it works" with the **Flagsmith CLI v2** alone: create a flag with keyed variants, a metric and an experiment, start it, send labelled test traffic, read a one-line verdict, and roll the winner out, stopping for a human "yes" before each change. Every command uses `--jq`; a full demo run costs **≈ 1,450 tokens** ([DEMO.md](skills/flagsmith-experiment/DEMO.md)).
 - **Track 3, Build on Open Source Flagsmith.** Verdict runs the full experiment lifecycle against self-hosted Flagsmith (verified with 2.295.2 in Docker), and the repo ships a one-command setup ([`selfhosted/`](selfhosted/)) so anyone can try agent-driven experiments on their own Flagsmith in about five minutes.
 
 ## Repo layout
@@ -177,6 +178,7 @@ packages/verdict/     the MCP server
   src/tools/            one file per tool
 apps/hackpack/        the Next.js demo app (Next 16, React 19, @flagsmith/flagsmith 12.6)
 selfhosted/           one-command self-hosted Flagsmith + the verified run
+skills/flagsmith-experiment/   Agent Skill (Flagsmith CLI): SKILL.md, reference.md, scripts/, DEMO.md
 docs/API_NOTES.md     every Flagsmith endpoint Verdict uses, with real response shapes
 docs/PLAN.md          design and schedule
 ```
