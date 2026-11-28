@@ -73,7 +73,8 @@ events and computes results within seconds — judge by `total_events_received` 
 - `get_instrumentation`: Next.js / plain-JS SDK code generated from the experiment's real flag, values and event names
   (anonymous-id cookie, provider with `enableEvents`, `useExperiment` at the display point, `trackEvent`, flush on pagehide).
 - **Hackpack** (`apps/hackpack`, Next 16 / React 19, `@flagsmith/flagsmith` 12.6.0): control = one free-text form,
-  guided = three questions; `/api/generate` (Gemini if `GEMINI_API_KEY`, else template; 10/hour per `hp_uid`);
+  guided = three questions; `/api/generate` (Gemini if `GEMINI_API_KEY`, else template; 10/hour per `hp_uid`;
+  model `gemini-3.1-flash-lite`, ~3 s — 2.5-flash is closed to new users, 3.x Flash timed out / 503'd on 28 Nov; 25 s timeout);
   Copy/Download → `output_used`, Generate → `generate_clicked`. Instrumentation files came from get_instrumentation.
   Verified in the browser: both arms render; identity 200, events 202; warehouse lists the event names; experiment
   788 counted the session. Run: preview "hackpack" in `.claude/launch.json` (or `npm run dev --workspace hackpack`).

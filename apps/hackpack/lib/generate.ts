@@ -25,11 +25,11 @@ export async function generateKit(input: ProjectInput): Promise<Kit> {
 }
 
 async function gemini(input: ProjectInput, key: string): Promise<Kit> {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-    signal: AbortSignal.timeout(45_000),
+    signal: AbortSignal.timeout(25_000), // slow model → fall back to the template quickly
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: PROMPT + describeInput(input) }] }],
       generationConfig: {

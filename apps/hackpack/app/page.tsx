@@ -18,7 +18,8 @@ export default function Home() {
         <a href="https://www.flagsmith.com/" target="_blank" rel="noreferrer">
           Flagsmith
         </a>{" "}
-        to learn which input style helps most. We store an anonymous ID cookie and usage events only — never your text.
+        to learn which input style helps most. Your description is sent to Google Gemini to write your kit; we
+        don&apos;t store it. Flagsmith receives only an anonymous ID cookie and usage events.
       </footer>
     </main>
   );
