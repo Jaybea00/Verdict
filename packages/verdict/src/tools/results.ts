@@ -28,7 +28,7 @@ export function registerResults(server: McpServer) {
         experiment_id: z.number().int().positive(),
         refresh: z.boolean().default(true).describe("Ask Flagsmith to recompute if the last refresh is older than 5 minutes"),
         traffic: z
-          .enum(["simulated", "real", "mixed"])
+          .enum(["simulated", "real", "mixed", "ai_agents"])
           .optional()
           .describe("How to label the users. Default: 'real' in production-named environments, otherwise 'simulated'."),
         write_report: z.boolean().default(true),
@@ -169,7 +169,7 @@ export function registerResults(server: McpServer) {
           ...notes.map((n) => `_${n}_`),
           saved ? `_${saved}_` : "",
           "",
-          `Agent: present the verdict sentence first.${label !== "real" ? " Say clearly that these are " + label.toUpperCase() + " users." : ""}${srm != null && srm < SRM_ALPHA ? " Flag the sample ratio mismatch." : ""}`,
+          `Agent: present the verdict sentence first.${label !== "real" ? " Say clearly that these are " + (label === "ai_agents" ? "AI-AGENT" : label.toUpperCase()) + " users, not real humans." : ""}${srm != null && srm < SRM_ALPHA ? " Flag the sample ratio mismatch." : ""}`,
         ].join("\n"),
       );
     },

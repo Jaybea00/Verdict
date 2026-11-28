@@ -127,7 +127,7 @@ export function nextStep(v: MetricVerdict, srmBad: boolean): string {
 export interface ReportInput {
   experiment: { id: number; name: string; hypothesis: string; status: string; started_at?: string | null; flag: string };
   environment: string;
-  traffic: "simulated" | "real" | "mixed";
+  traffic: "simulated" | "real" | "mixed" | "ai_agents";
   rollout?: string;
   results: ResultsEnvelope;
   verdicts: MetricVerdict[];
@@ -142,7 +142,9 @@ export function trafficBanner(t: ReportInput["traffic"]) {
     ? "> 🧪 **SIMULATED USERS.** These results come from simulated traffic sent by Verdict's simulate_traffic. They test the pipeline; they say nothing about real user behaviour."
     : t === "mixed"
       ? "> ⚠️ **MIXED TRAFFIC.** This environment received both simulated and real users. Treat the numbers as a pipeline check, not evidence."
-      : "> ✅ Real users.";
+      : t === "ai_agents"
+        ? "> 🤖 **AI-AGENT USERS, not humans.** Each user is an AI agent playing a hackathon participant: it fills in the form Flagsmith assigned, gets a real output, and counts a success only if that output is accurate and saves it real work. Evidence about agent behaviour, not proof of what humans will do."
+        : "> ✅ Real users.";
 }
 
 export function renderReport(r: ReportInput): string {
