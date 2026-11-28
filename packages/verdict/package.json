@@ -1,18 +1,45 @@
 {
-  "name": "verdict-mcp",
+  "name": "verdict-flagsmith-mcp",
   "version": "0.1.0",
-  "description": "MCP server for the full Flagsmith Experimentation lifecycle, with human approval gates",
+  "description": "MCP server that runs the full Flagsmith Experimentation lifecycle from your AI agent (plan, create, start, results, doctor, ship), with server-enforced human approval gates",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "flagsmith",
+    "feature-flags",
+    "experimentation",
+    "ab-testing",
+    "a/b-testing",
+    "claude-code",
+    "cursor",
+    "ai-agents"
+  ],
+  "author": "Akintayo Ajibola",
+  "license": "MIT",
+  "homepage": "https://github.com/Jaybea00/Verdict#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jaybea00/Verdict.git",
+    "directory": "packages/verdict"
+  },
+  "bugs": {
+    "url": "https://github.com/Jaybea00/Verdict/issues"
+  },
   "type": "module",
   "bin": {
-    "verdict-mcp": "build/index.js"
+    "verdict-flagsmith-mcp": "build/index.js",
+    "verdict": "build/index.js"
   },
   "files": [
-    "build"
+    "build",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "inspect": "npx @modelcontextprotocol/inspector node --env-file=../../.env build/index.js"
+    "inspect": "npx @modelcontextprotocol/inspector node --env-file=../../.env build/index.js",
+    "prepublishOnly": "npm run build"
   },
   "engines": {
     "node": ">=20.6"
@@ -24,6 +51,5 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.6.0"
-  },
-  "license": "MIT"
+  }
 }
