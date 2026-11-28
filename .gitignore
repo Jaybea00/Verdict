@@ -10,3 +10,8 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel/
 .claude/settings.local.json
+
+# Video recordings (demo video is uploaded separately, not committed)
+*.mp4
+*.mov
+*.webm
