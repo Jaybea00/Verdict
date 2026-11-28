@@ -70,19 +70,16 @@ Code: [`packages/verdict/src/approval.ts`](packages/verdict/src/approval.ts).
 ## Quick start
 
 Needs Node 20.6+ and a Flagsmith **organisation API key** (Organisation Settings → API Keys).
-
-```bash
-git clone https://github.com/Jaybea00/Verdict.git
-cd Verdict
-npm install
-npm run build
-cp .env.example .env     # fill in your key, project id and environment key
-```
+Published on npm as [`verdict-flagsmith-mcp`](https://www.npmjs.com/package/verdict-flagsmith-mcp).
 
 **Claude Code:**
 
 ```bash
-claude mcp add verdict -- node --env-file=/absolute/path/to/Verdict/.env /absolute/path/to/Verdict/packages/verdict/build/index.js
+claude mcp add verdict \
+  -e FLAGSMITH_API_TOKEN=<organisation API key> \
+  -e FLAGSMITH_PROJECT_ID=<project id> \
+  -e FLAGSMITH_ENVIRONMENT_KEY=<development environment key> \
+  -- npx -y verdict-flagsmith-mcp
 ```
 
 **Cursor** (`.cursor/mcp.json`):
@@ -91,11 +88,25 @@ claude mcp add verdict -- node --env-file=/absolute/path/to/Verdict/.env /absolu
 {
   "mcpServers": {
     "verdict": {
-      "command": "node",
-      "args": ["--env-file=/absolute/path/to/Verdict/.env", "/absolute/path/to/Verdict/packages/verdict/build/index.js"]
+      "command": "npx",
+      "args": ["-y", "verdict-flagsmith-mcp"],
+      "env": {
+        "FLAGSMITH_API_TOKEN": "<organisation API key>",
+        "FLAGSMITH_PROJECT_ID": "<project id>",
+        "FLAGSMITH_ENVIRONMENT_KEY": "<development environment key>"
+      }
     }
   }
 }
+```
+
+**From source** (to hack on it):
+
+```bash
+git clone https://github.com/Jaybea00/Verdict.git && cd Verdict
+npm install && npm run build
+cp .env.example .env     # fill in your key, project id and environment key
+claude mcp add verdict -- node --env-file=/absolute/path/to/Verdict/.env /absolute/path/to/Verdict/packages/verdict/build/index.js
 ```
 
 Then try:

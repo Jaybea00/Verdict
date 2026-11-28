@@ -99,7 +99,8 @@ All 9 tools built. README done. Self-hosted VERIFIED (selfhosted/, Flagsmith 2.2
 Track 4 skill DONE: skills/flagsmith-experiment (CLI v2 only; demo run on Dev flag skill_demo_banner exp 1756 shipped `bold`; ≈1,450 tokens; DEMO.md).
   Dev leftovers from skill testing: exp 1754 (flag skill_cta_copy) still running — harmless.
   Official Flagsmith skills repo URL not found (agent-skills/skills/flagsmith-skills all 404) — ask organisers.
-Next: npm publish, final reports in experiments/, video.
+PUBLISHED: npm `verdict-flagsmith-mcp@0.1.0` (28 Nov; npx verified). npm account jaybea00 needs 2FA to publish.
+Next: final reports in experiments/ (Sun AM), video.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
 ## Commands
