@@ -7,7 +7,7 @@ Verdict is an MCP server. Plug it into Claude Code, Cursor or any MCP client, de
 > Built for the WeMakeDevs x Flagsmith **Toggle Wars** hackathon (26–29 Nov 2026). Entered in Track 1 (with Hackpack, below), Track 2, Track 3 and Track 4 (with the CLI skill, below).
 
 - **Live demo app:** https://verdict-pi-brown.vercel.app (Hackpack, running a real A/B test in Flagsmith Production)
-- **Demo video:** _link added at submission_
+- **Demo video (2:29):** https://youtu.be/gHQmPemsxWQ
 
 ---
 
