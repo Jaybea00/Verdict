@@ -11,7 +11,7 @@
 - **Hypothesis:** Guided flow increases the share of users who copy or download their kit by at least 15%
 - **Flag:** `input_flow` · **Environment:** Production · **Status:** running
 - **Rollout:** 100% of identities · control 50% / guided 50%
-- **Started:** 2026-11-28T16:40:35.056467Z · **Results as of:** 2026-11-28T22:37:28.349750Z
+- **Started:** 2026-11-28T16:40:35.056467Z · **Results as of:** 2026-11-29T13:07:48.450457Z
 - **Dashboard:** https://app.flagsmith.com/project/55468/environment/JfwqSKZAUJXxDT37ACGNSB/experiments/1730
 
 ## Health
