@@ -103,6 +103,13 @@ PUBLISHED: npm `verdict-flagsmith-mcp@0.1.0` (28 Nov; npx verified). npm account
 Next: final reports in experiments/ (Sun AM), video.
 Video "create from scratch" scene: use a fresh flag (input_flow already exists — decided 26 Nov).
 
+## SUBMITTED (Sun 29 Nov, ~14:30 Lagos, before the 15:30 close)
+
+All four tracks. Video https://youtu.be/gHQmPemsxWQ · live https://verdict-pi-brown.vercel.app · npm verdict-flagsmith-mcp.
+Production experiment 1730 keeps running for real users (1 visitor at the deadline). Dev leftovers (788, 1754, 1819,
+1820) are harmless test experiments. Self-hosted Flagsmith may still be running in Docker (`docker compose -f
+selfhosted/docker-compose.yml down` to stop).
+
 ## Commands
 
 ```
