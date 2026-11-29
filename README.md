@@ -168,7 +168,19 @@ Each visitor gets a random anonymous ID in a first-party cookie (`hp_uid`), whic
 
 With simulated users, we choose the conversion rates, so their "result" shows the pipeline works and is **not** evidence about real behaviour. The real experiment runs on Production only and is reported separately.
 
-**Results:** _final reports from `get_results` are added to an `experiments/` folder before submission._
+### Results
+
+**AI-agent users (Development, experiment 788): inconclusive.** Control 12/58 used their kit (20.7%), guided 10/66 (15.2%): guided −26.8%, 95% interval −83% to +29%, 17.5% chance to win. Flagsmith's dashboard shows control ahead with 82% probability; Verdict only calls a winner above 95%. The agents' own reasons gave the real lesson: 95 of 109 kits were rejected because the AI-written kit invented details about the project. Hackpack's bottleneck is output accuracy, not the input form. How the agent users work: [`experiments/agent-users/`](experiments/agent-users/README.md). Full report: [`experiments/hackpack-input-flow-788.md`](experiments/hackpack-input-flow-788.md).
+
+**Real users (Production, experiment 1730): collecting data.** One real visitor by the deadline (29 Nov); it keeps running. Report: [`experiments/hackpack-input-flow-1730.md`](experiments/hackpack-input-flow-1730.md).
+
+| Experiment 788 in Flagsmith | Results table |
+| --- | --- |
+| ![Experiment 788 summary in Flagsmith](docs/screenshots/1-track1-exp788-agent-users-summary.jpg) | ![Experiment 788 results table in Flagsmith](docs/screenshots/2-track1-exp788-agent-users-results.jpg) |
+
+| Production experiment 1730 (real users) | Track 4 agent run, experiment 1825 |
+| --- | --- |
+| ![Production experiment 1730 in Flagsmith](docs/screenshots/3-track1-exp1730-production-real-users.jpg) | ![Experiment 1825: free_trial winner shipped](docs/screenshots/extra-track4-exp1825-winner-shipped.jpg) |
 
 ## Built for each track
 
